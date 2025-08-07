@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <isExposed>true</isExposed>
+    <description>EMI Calculator with Bank IRR API Integration - A comprehensive tool for calculating Equated Monthly Installments with real-time bank Internal Rate of Return data.</description>
+    <masterLabel>EMI Calculator</masterLabel>
+    
+    <!-- Target configurations for different Lightning platforms -->
+    <targets>
+        <target>lightning__AppPage</target>
+        <target>lightning__HomePage</target>
+        <target>lightning__RecordPage</target>
+        <target>lightning__Tab</target>
+        <target>lightning__FlowScreen</target>
+        <target>lightningCommunity__Page</target>
+        <target>lightningCommunity__Default</target>
+    </targets>
+    
+    <!-- Design attributes for App Builder -->
+    <targetConfigs>
+        <targetConfig targets="lightning__AppPage,lightning__HomePage,lightning__Tab">
+            <property name="title" type="String" default="EMI Calculator" 
+                     label="Component Title" 
+                     description="Title to display on the component header"/>
+            <property name="showAmortizationByDefault" type="Boolean" default="false" 
+                     label="Show Amortization by Default" 
+                     description="Whether to show the amortization schedule by default"/>
+            <property name="maxLoanAmount" type="Integer" default="10000000" 
+                     label="Maximum Loan Amount" 
+                     description="Maximum allowed loan amount (in rupees)"/>
+            <property name="defaultCurrency" type="String" default="INR" 
+                     label="Default Currency" 
+                     description="Default currency for calculations"/>
+        </targetConfig>
+        
+        <targetConfig targets="lightning__RecordPage">
+            <property name="recordContextField" type="String" 
+                     label="Record Context Field" 
+                     description="Field to populate loan amount from record context (optional)"/>
+            <property name="autoCalculate" type="Boolean" default="false" 
+                     label="Auto Calculate" 
+                     description="Automatically calculate EMI when record context is available"/>
+        </targetConfig>
+        
+        <targetConfig targets="lightning__FlowScreen">
+            <property name="flowInputLoanAmount" type="String" 
+                     label="Flow Input: Loan Amount" 
+                     description="Flow variable for loan amount input"/>
+            <property name="flowInputInterestRate" type="String" 
+                     label="Flow Input: Interest Rate" 
+                     description="Flow variable for interest rate input"/>
+            <property name="flowInputTenure" type="String" 
+                     label="Flow Input: Tenure" 
+                     description="Flow variable for loan tenure input"/>
+            <property name="flowOutputEMI" type="String" 
+                     label="Flow Output: EMI" 
+                     description="Flow variable to store calculated EMI"/>
+            <property name="flowOutputIRR" type="String" 
+                     label="Flow Output: IRR" 
+                     description="Flow variable to store bank IRR"/>
+        </targetConfig>
+        
+        <targetConfig targets="lightningCommunity__Page,lightningCommunity__Default">
+            <property name="communityTheme" type="String" default="auto" 
+                     label="Community Theme" 
+                     description="Theme adaptation for community pages">
+                <value>auto</value>
+                <value>light</value>
+                <value>dark</value>
+            </property>
+            <property name="allowGuestAccess" type="Boolean" default="true" 
+                     label="Allow Guest Access" 
+                     description="Allow unauthenticated users to use the calculator"/>
+        </targetConfig>
+    </targetConfigs>
+    
+    <!-- Capabilities -->
+    <capabilities>
+        <capability>lightning__hasPageReference</capability>
+    </capabilities>
+</LightningComponentBundle>

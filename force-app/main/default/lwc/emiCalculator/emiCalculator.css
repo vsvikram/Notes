@@ -1,0 +1,232 @@
+.emi-calculator {
+    max-width: 1200px;
+    margin: 0 auto;
+    font-family: 'Salesforce Sans', Arial, sans-serif;
+}
+
+/* Card styling */
+.emi-calculator lightning-card {
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Input field styling */
+.emi-calculator lightning-input,
+.emi-calculator lightning-combobox {
+    margin-bottom: 1rem;
+}
+
+.emi-calculator lightning-input lightning-input-field,
+.emi-calculator lightning-combobox lightning-combobox-item {
+    border-radius: 4px;
+}
+
+/* Result cards styling */
+.result-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.result-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.result-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.result-value {
+    font-size: 1.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+/* Different gradient colors for different result cards */
+.result-card:nth-child(1) {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.result-card:nth-child(2) {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.result-card:nth-child(3) {
+    background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+.result-card:nth-child(4) {
+    background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+}
+
+/* Button styling */
+.emi-calculator lightning-button {
+    margin: 0.25rem;
+}
+
+.emi-calculator lightning-button[variant="brand"] {
+    --slds-c-button-brand-color-background: #0176d3;
+    --slds-c-button-brand-color-border: #0176d3;
+}
+
+.emi-calculator lightning-button[variant="brand"]:hover {
+    --slds-c-button-brand-color-background: #014486;
+    --slds-c-button-brand-color-border: #014486;
+}
+
+/* Error message styling */
+.emi-calculator .slds-notify_alert {
+    border-radius: 4px;
+    border-left: 4px solid #c23934;
+}
+
+/* Amortization table styling */
+.emi-calculator lightning-datatable {
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Section styling */
+.emi-calculator .slds-section__title {
+    background: #f4f6f9;
+    padding: 1rem;
+    border-radius: 4px 4px 0 0;
+    border-bottom: 1px solid #dddbda;
+    font-weight: 600;
+    color: #3e3e3c;
+}
+
+.emi-calculator .slds-section__content {
+    padding: 1.5rem;
+    background: white;
+    border-radius: 0 0 4px 4px;
+}
+
+/* Loading spinner container */
+.emi-calculator .slds-spinner_container {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 4px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .emi-calculator .slds-col {
+        margin-bottom: 1rem;
+    }
+    
+    .result-card {
+        padding: 1rem;
+        margin-bottom: 0.75rem;
+    }
+    
+    .result-value {
+        font-size: 1.5rem;
+    }
+    
+    .emi-calculator lightning-button {
+        width: 100%;
+        margin: 0.25rem 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .emi-calculator {
+        padding: 0 0.5rem;
+    }
+    
+    .result-card {
+        padding: 0.75rem;
+    }
+    
+    .result-value {
+        font-size: 1.25rem;
+    }
+    
+    .emi-calculator .slds-section__content {
+        padding: 1rem;
+    }
+}
+
+/* Animation for results appearing */
+.emi-calculator .slds-section {
+    animation: slideInUp 0.5s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Focus styles for accessibility */
+.emi-calculator lightning-input:focus-within,
+.emi-calculator lightning-combobox:focus-within {
+    outline: 2px solid #0176d3;
+    outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    .result-card {
+        background: #000;
+        color: #fff;
+        border: 2px solid #fff;
+    }
+    
+    .emi-calculator .slds-section__title {
+        background: #000;
+        color: #fff;
+        border: 1px solid #fff;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    .result-card {
+        transition: none;
+    }
+    
+    .result-card:hover {
+        transform: none;
+    }
+    
+    .emi-calculator .slds-section {
+        animation: none;
+    }
+}
+
+/* Print styles */
+@media print {
+    .emi-calculator lightning-button {
+        display: none;
+    }
+    
+    .result-card {
+        background: white !important;
+        color: black !important;
+        border: 1px solid #000;
+        box-shadow: none;
+    }
+    
+    .emi-calculator .slds-section__title {
+        background: white !important;
+        color: black !important;
+    }
+}
