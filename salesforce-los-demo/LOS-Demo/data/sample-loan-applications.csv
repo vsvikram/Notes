@@ -1,0 +1,11 @@
+Name,Loan_Amount__c,Loan_Type__c,Loan_Term_Months__c,Interest_Rate__c,Status__c,Application_Date__c,Purpose__c,Risk_Score__c,Approval_Date__c
+LA-00001,250000,Home Loan,360,6.5,Approved,2025-09-15,"Purchase of primary residence at 123 Main Street Springfield",75,2025-10-01
+LA-00002,150000,Business Loan,60,8.2,Under Review,2025-10-01,"Business expansion and equipment purchase",68,
+LA-00003,30000,Personal Loan,36,12.5,Rejected,2025-09-20,"Debt consolidation",45,
+LA-00004,450000,Home Loan,360,6.8,Document Collection,2025-10-10,"Purchase of investment property",72,
+LA-00005,75000,Auto Loan,60,7.5,Credit Check,2025-10-12,"Purchase of commercial vehicle",70,
+LA-00006,500000,Home Loan,300,6.3,Approved,2025-09-01,"Construction of new home",80,2025-09-25
+LA-00007,25000,Education Loan,120,5.5,Disbursed,2025-08-15,"Graduate school tuition",78,2025-09-01
+LA-00008,100000,Business Loan,84,9.0,New,2025-10-15,"Working capital for restaurant",65,
+LA-00009,350000,Home Loan,360,6.6,Under Review,2025-10-05,"Primary residence purchase",73,
+LA-00010,45000,Personal Loan,48,11.0,Document Collection,2025-10-13,"Home renovation",69,

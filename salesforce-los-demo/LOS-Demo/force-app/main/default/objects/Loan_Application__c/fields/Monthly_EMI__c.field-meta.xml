@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Monthly_EMI__c</fullName>
+    <label>Monthly EMI</label>
+    <type>Currency</type>
+    <precision>18</precision>
+    <scale>2</scale>
+    <required>false</required>
+    <formula>IF(
+  AND(Loan_Amount__c &gt; 0, Loan_Term_Months__c &gt; 0, Interest_Rate__c &gt; 0),
+  (Loan_Amount__c * (Interest_Rate__c/1200) * POWER(1 + (Interest_Rate__c/1200), Loan_Term_Months__c)) / 
+  (POWER(1 + (Interest_Rate__c/1200), Loan_Term_Months__c) - 1),
+  0
+)</formula>
+</CustomField>
