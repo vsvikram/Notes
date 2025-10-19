@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<PathAssistant xmlns="http://soap.sforce.com/2006/04/metadata">
+    <label>LOS Path</label>
+    <objectType>Opportunity</objectType>
+    <isActive>true</isActive>
+    <pathPicklistField>StageName</pathPicklistField>
+    <steps>
+        <fieldNames>Amount</fieldNames>
+        <fieldNames>CloseDate</fieldNames>
+        <guidance>Capture initial application details.</guidance>
+        <picklistValueName>Application Submitted</picklistValueName>
+    </steps>
+    <steps>
+        <fieldNames>NextStep</fieldNames>
+        <guidance>Perform underwriting review and collect documents.</guidance>
+        <picklistValueName>Underwriting</picklistValueName>
+    </steps>
+    <steps>
+        <fieldNames>ForecastCategoryName</fieldNames>
+        <guidance>Ensure approval documentation ready.</guidance>
+        <picklistValueName>Approved</picklistValueName>
+    </steps>
+    <steps>
+        <fieldNames>Amount</fieldNames>
+        <guidance>Book loan and complete funding.</guidance>
+        <picklistValueName>Closed Won</picklistValueName>
+    </steps>
+</PathAssistant>
